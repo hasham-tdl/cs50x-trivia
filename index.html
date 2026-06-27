@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+        <script>
+            document.addEventListener("DOMContentLoaded",function(){
+                document.querySelectorAll("button").forEach(function(button){
+                    button.addEventListener("click", function(event){
+                        if (event.target.tagName === "BUTTON" && event.target.id != "confirm"){
+                            if (event.target.id === 'j10'){
+                                event.target.style.backgroundColor = "green";
+                                message.textContent = "Correct";
+                            }
+                            else {
+                                event.target.style.backgroundColor = "red";
+                                message.textContent = "Incorrect";
+                            }
+                        }
+                        else {
+                            if (answer.value === 'multipathing'){
+                                answer.style.backgroundColor = "green";
+                                message2.textContent = "Correct";
+                            }
+                            else {
+                                answer.style.backgroundColor = "red";
+                                message2.textContent = "Incorrect";
+                            }
+                        }
+                    });
+                });
+
+            });
+        </script>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Part 1: Multiple Choice </h2>
+                <hr>
+                <h3>
+                    Which of these aircraft has the longest range for BVR missles.
+                </h3>
+                <p id='message'>
+                </p>
+                <button id='f16'>F16 Block-52</button>
+                <button id='j10'>J10C</button>
+                <button id='m3'>Mirage 3</button>
+                <button id='jf17'>JF17 Block 3</button>
+            </div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+                <h3>
+                    What is term for flying close to the ground to avoid a FOX 3 missle? (answer must be in all lowercase)
+                </h3>
+                <p id='message2'></p>
+                <input id='answer'>
+                <button id='confirm'>Confirm</button>
+            </div>
+        </div>
+    </body>
+</html>
